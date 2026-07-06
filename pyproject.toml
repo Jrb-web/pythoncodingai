@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pythoncodingai"
+version = "1.0.0"
+description = "AI-powered Python coding assistant with VS Code-like interface"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "JRB", email = "sgg12332108@icloud.com"}
+]
+keywords = ["ai", "coding", "assistant", "python", "ide"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    # Removed invalid classifier 'Topic :: Software Development :: IDEs' (PyPI rejects it)
+]
+requires-python = ">=3.8"
+dependencies = [
+    "customtkinter>=5.2.0",
+    "pygments>=2.17.0",
+    "requests>=2.31.0",
+    
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=23.0",
+    "flake8>=6.0",
+]
+
+[project.scripts]
+pythoncodingai = "pythoncodingai.aishell:main"
+aishell = "pythoncodingai.aishell:main"
+
+[project.urls]
+Homepage = "https://github.com/jrb/pythoncodingai"
+Repository = "https://github.com/jrb/pythoncodingai"
+Issues = "https://github.com/jrb/pythoncodingai/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pythoncodingai*"]
+exclude = ["tests*", "docs*"]
+
+[tool.setuptools.package-data]
+pythoncodingai = ["config/*.json", "templates/*.html", "static/*.css"]
